@@ -17,6 +17,7 @@
 <p align="center">
   <a href="https://github.com/AbdelmonemAwad/opnsense-rtl/releases/latest"><img alt="the newest release" src="https://img.shields.io/github/v/release/AbdelmonemAwad/opnsense-rtl?sort=semver&amp;style=flat-square&amp;label=release&amp;color=8250df"></a>
   <a href="https://github.com/AbdelmonemAwad/opnsense-rtl/actions/workflows/checks.yml"><img alt="checks on main" src="https://img.shields.io/github/actions/workflow/status/AbdelmonemAwad/opnsense-rtl/checks.yml?branch=main&amp;style=flat-square&amp;label=checks"></a>
+  <a href="https://www.bestpractices.dev/projects/17961"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17961/badge"></a>
   <a href="LICENSE"><img alt="licence: BSD-2-Clause" src="https://img.shields.io/badge/licence-BSD--2--Clause-blue.svg?style=flat-square"></a>
   <a href="#right-to-left-layout-for-opnsense"><img alt="OPNsense 26.7" src="https://img.shields.io/badge/OPNsense-26.7-d94f00.svg?style=flat-square"></a>
   <a href="#right-to-left-layout-for-opnsense"><img alt="status: experimental, not every page of the GUI checked yet" src="https://img.shields.io/badge/status-experimental-orange.svg?style=flat-square"></a>

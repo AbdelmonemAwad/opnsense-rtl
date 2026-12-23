@@ -83,13 +83,24 @@ mark in the template carries a version.
 
 ## Installation
 
-Copy the repository to the firewall and run the installer as root:
+Install one of this layout's signed [releases](https://github.com/AbdelmonemAwad/opnsense-rtl/releases).
+Take three files of the latest release - `opnsense-rtl-<tag>.tar.gz`, `release.json` and
+`release.json.sig` - and the release key's public half, `xgs-release-key-13ed7f86.pub`, from this
+repository's `release-keys/` (its fingerprint is on
+[Is your copy official?](https://npuforge.org/official/#signed-releases)). In the folder that holds
+them, as root on the firewall:
 
 ```sh
-fetch -o /tmp/rtl.tar.gz https://github.com/AbdelmonemAwad/opnsense-rtl/archive/refs/heads/main.tar.gz
-tar -xzf /tmp/rtl.tar.gz -C /tmp
-sh /tmp/opnsense-rtl-main/install.sh
+openssl pkeyutl -verify -pubin -inkey xgs-release-key-13ed7f86.pub -rawin -in release.json -sigfile release.json.sig
+sha256 opnsense-rtl-<tag>.tar.gz
+tar -xzf opnsense-rtl-<tag>.tar.gz -C /tmp
+sh /tmp/opnsense-rtl-<tag>/install.sh
 ```
+
+Run the last two lines only when OpenSSL answers "Signature Verified Successfully" and `sha256` prints
+the digest that `release.json` gives as `sha256` - the checks an update makes. Once it is installed,
+**XGS: Updates** takes its later releases ([Updates](#updates)); its *Plugins* tab updates this layout
+but does not install it where it is not installed.
 
 Then reload the GUI with Ctrl+F5 so the browser drops the cached stylesheets.
 
@@ -113,10 +124,22 @@ To apply them by hand:
 python3 /root/opnsense-rtl/apply_rtl.py
 ```
 
-## Removing it
+### Building from main (development, unsigned)
+
+`main` is not a release, and nothing signs it. To try it:
 
 ```sh
-sh /tmp/opnsense-rtl-main/uninstall.sh
+fetch -o /tmp/rtl.tar.gz https://github.com/AbdelmonemAwad/opnsense-rtl/archive/refs/heads/main.tar.gz
+tar -xzf /tmp/rtl.tar.gz -C /tmp
+sh /tmp/opnsense-rtl-main/install.sh
+```
+
+## Removing it
+
+With the `uninstall.sh` in the tree it was installed from, unpacked as above:
+
+```sh
+sh /tmp/opnsense-rtl-<tag>/uninstall.sh
 ```
 
 This removes the pkg trigger, restores the original templates, deletes the mirrored stylesheets

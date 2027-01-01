@@ -59,6 +59,13 @@ html[dir=rtl] .tabulator-cell[tabulator-field=line] {
   text-align: right;
 }
 
+/* The line at the foot of every page is in Latin letters alone, "OPNsense (c) 2014-2026 Deciso B.V.": its last full
+   stop was drawn before its first word. */
+html[dir=rtl] .page-foot .container-fluid {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
 /* A column's name of several words that is longer than its column goes on in the next line. OPNsense ends it with
    three dots, and its columns are as wide as the English names need: many an Arabic name is longer. A word is never
    broken: the cells of some tables may break theirs, and their columns' names would take it from them. */

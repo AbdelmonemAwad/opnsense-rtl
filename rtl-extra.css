@@ -52,6 +52,21 @@ html[dir=rtl] code {
   text-align: left;
 }
 
+/* A line of a log is written from left to right, and is read that way whatever it begins with; it begins at the side
+   its column begins at. "2026-12-31 22:14:40 : <Port 3: Link Down>" was drawn from its end. */
+html[dir=rtl] .tabulator-cell[tabulator-field=line] {
+  unicode-bidi: plaintext;
+  text-align: right;
+}
+
+/* A column's name of several words that is longer than its column goes on in the next line. OPNsense ends it with
+   three dots, and its columns are as wide as the English names need: many an Arabic name is longer. A word is never
+   broken: the cells of some tables may break theirs, and their columns' names would take it from them. */
+html[dir=rtl] .tabulator .tabulator-header .tabulator-col .tabulator-col-content .tabulator-col-title {
+  white-space: normal;
+  word-break: normal;
+}
+
 /* Dropdowns that JavaScript positions itself.
    bootstrap-select appends its menu to <body> inside .bs-container and sets
    inline left/width from the button's offset; bootstrap-datepicker does the
